@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>Oceanitz Store</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  background:#000;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* NAVBAR */
+nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  padding:18px 40px;
+  background:rgba(0,0,0,0.65);
+  backdrop-filter:blur(12px);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:1000;
+}
+
+nav h3{
+  font-size:1.5rem;
+  font-weight:700;
+}
+
+.cart{
+  cursor:pointer;
+  background:rgba(255,255,255,0.08);
+  padding:10px 18px;
+  border-radius:40px;
+  transition:0.3s;
+}
+
+.cart:hover{
+  background:#00aaff;
+}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:120px 10%;
+  gap:40px;
+  background:
+  radial-gradient(circle at center, rgba(0,102,255,0.35), transparent 45%),
+  linear-gradient(to bottom,#001122,#000);
+}
+
+.hero-content{
+  max-width:550px;
+}
+
+.hero h1{
+  font-size:4.5rem;
+  line-height:1.05;
+  margin-bottom:20px;
+  background:linear-gradient(to right,#ffffff,#00aaff);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.hero p{
+  font-size:1.2rem;
+  line-height:1.8;
+  color:#d7efff;
+  margin-bottom:30px;
+}
+
+/* IMAGEM */
+.hero-img{
+  width:370px;
+  max-width:100%;
+  transform:rotate(-8deg);
+  filter:drop-shadow(0 20px 40px rgba(0,0,0,0.8));
+  animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%,100%{
+    transform:translateY(0) rotate(-8deg);
+  }
+
+  50%{
+    transform:translateY(-20px) rotate(-8deg);
+  }
+}
+
+/* BOTÕES */
+.hero-buttons{
+  display:flex;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+.btn-main,
+.btn-outline,
+.btn,
+.btn-premium,
+.btn-back,
+.checkout{
+  cursor:pointer;
+  transition:0.3s ease;
+  font-weight:600;
+  border:none;
+}
+
+.btn-main{
+  padding:15px 32px;
+  border-radius:40px;
+  background:#00aaff;
+  color:white;
+  box-shadow:0 10px 25px rgba(0,170,255,0.35);
+}
+
+.btn-main:hover{
+  background:#008fd6;
+  transform:translateY(-3px);
+}
+
+.btn-outline{
+  padding:14px 30px;
+  border-radius:40px;
+  border:2px solid rgba(255,255,255,0.5);
+  background:transparent;
+  color:white;
+}
+
+.btn-outline:hover{
+  background:white;
+  color:#0077aa;
+}
+
+.btn-back{
+  margin:40px auto 0;
+  display:block;
+  padding:14px 30px;
+  border-radius:50px;
+  background:rgba(255,255,255,0.05);
+  border:2px solid rgba(255,255,255,0.15);
+  color:white;
+  backdrop-filter:blur(10px);
+}
+
+.btn-back:hover{
+  background:rgba(0,170,255,0.2);
+  border-color:#00aaff;
+  transform:translateY(-3px);
+}
+
+/* PRODUTOS */
+.products{
+  padding:100px 20px;
+  text-align:center;
+}
+
+.products h2{
+  font-size:3rem;
+  margin-bottom:50px;
+  color:#dff4ff;
+}
+
+.grid{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:35px;
+}
+
+.card{
+  width:280px;
+  background:linear-gradient(145deg,#0d0d0d,#1b1b1b);
+  border-radius:25px;
+  padding:25px;
+  transition:0.4s;
+  border:1px solid rgba(255,255,255,0.06);
+  box-shadow:0 15px 35px rgba(0,0,0,0.35);
+}
+
+.card:hover{
+  transform:translateY(-12px) scale(1.03);
+  box-shadow:0 20px 40px rgba(0,170,255,0.25);
+}
+
+.card img{
+  width:100%;
+  height:260px;
+  object-fit:contain;
+  transition:0.4s;
+}
+
+.card:hover img{
+  transform:scale(1.05);
+}
+
+.card h3{
+  margin:15px 0 10px;
+  font-size:1.4rem;
+}
+
+.card p{
+  color:#d7efff;
+}
+
+.price{
+  margin-top:10px;
+  margin-bottom:15px;
+  color:#00aaff;
+  font-size:1.7rem;
+  font-weight:700;
+}
+
+.btn{
+  padding:12px 25px;
+  border-radius:40px;
+  background:#00aaff;
+  color:white;
+}
+
+.btn:hover{
+  background:#008fd6;
+  transform:translateY(-2px);
+}
+
+/* CARRINHO */
+.cart-box{
+  position:fixed;
+  top:0;
+  right:-350px;
+  width:320px;
+  height:100%;
+  background:#0d0d0d;
+  padding:25px;
+  transition:0.4s;
+  z-index:2000;
+  box-shadow:-10px 0 30px rgba(0,0,0,0.5);
+}
+
+.cart-box.open{
+  right:0;
+}
+
+.cart-box h2{
+  margin-bottom:25px;
+}
+
+.cart-item{
+  background:#151515;
+  padding:12px;
+  border-radius:12px;
+  margin-bottom:12px;
+  border:1px solid rgba(255,255,255,0.05);
+}
+
+.checkout{
+  margin-top:20px;
+  width:100%;
+  padding:14px;
+  border-radius:40px;
+  background:linear-gradient(135deg,#00aaff,#005eff);
+  color:white;
+  font-size:15px;
+}
+
+.checkout:hover{
+  transform:translateY(-2px);
+}
+
+/* FOOTER */
+footer{
+  background:#001d36;
+  text-align:center;
+  padding:25px;
+  color:#dff4ff;
+}
+
+/* MOBILE */
+@media(max-width:900px){
+
+  .hero{
+    flex-direction:column;
+    text-align:center;
+    padding-top:140px;
+  }
+
+  .hero h1{
+    font-size:3rem;
+  }
+
+  .hero-buttons{
+    justify-content:center;
+  }
+
+  .hero-img{
+    width:280px;
+  }
+
+}
+
+@media(max-width:600px){
+
+  nav{
+    padding:15px 20px;
+  }
+
+  nav h3{
+    font-size:1.2rem;
+  }
+
+  .hero h1{
+    font-size:2.4rem;
+  }
+
+  .products h2{
+    font-size:2.2rem;
+  }
+
+  .card{
+    width:100%;
+    max-width:320px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+
+  <h3>Oceanitz</h3>
+
+  <div class="cart" onclick="toggleCart()">
+    🛒 Carrinho (<span id="cart-count">0</span>)
+  </div>
+
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+
+  <div class="hero-content">
+
+    <h1>DOMINE SUA ENERGIA</h1>
+
+    <p>
+      Hidratação premium com sabor intenso,
+      performance e personalidade única.
+    </p>
+
+    <div class="hero-buttons">
+
+      <button onclick="scrollToProducts()" class="btn-main">
+        Ver Produtos
+      </button>
+
+      <button onclick="toggleCart()" class="btn-outline">
+        Carrinho
+      </button>
+
+    </div>
+
+  </div>
+
+  <img src="lata_azul-removebg-preview.png" alt="Oceanitz" class="hero-img">
+
+</header>
+
+<!-- VOLTAR -->
+<button class="btn-back" onclick="voltar()">
+  ← Voltar
+</button>
+
+<!-- PRODUTOS -->
+<section class="products">
+
+  <h2>Nossos Produtos</h2>
+
+  <div class="grid">
+
+    <div class="card">
+
+      <img src="lata azul.png" alt="Manga Tucano">
+
+      <h3>Manga • Tucano</h3>
+
+      <p>
+        Refrescância tropical com energia natural.
+      </p>
+
+      <div class="price">
+        R$ 5,90
+      </div>
+
+      <button class="btn" onclick="addToCart('Manga • Tucano')">
+        Adicionar
+      </button>
+
+    </div>
+
+    <div class="card">
+
+      <img src="lata laranja.png" alt="Guaraná Lobo">
+
+      <h3>Guaraná • Lobo</h3>
+
+      <p>
+        Sabor intenso e explosão de energia.
+      </p>
+
+      <div class="price">
+        R$ 5,90
+      </div>
+
+      <button class="btn" onclick="addToCart('Guaraná • Lobo')">
+        Adicionar
+      </button>
+
+    </div>
+
+    <div class="card">
+
+      <img src="creatina.png" alt="Creatina Onça">
+
+      <h3>Creatina • Onça</h3>
+
+      <p>
+        Potência máxima para sua rotina.
+      </p>
+
+      <div class="price">
+        R$ 5,90
+      </div>
+
+      <button class="btn" onclick="addToCart('Creatina • Onça')">
+        Adicionar
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CARRINHO -->
+<div class="cart-box" id="cartBox">
+
+  <h2>Seu Carrinho</h2>
+
+  <div id="cart-items"></div>
+
+  <button class="checkout" onclick="checkout()">
+    Finalizar no WhatsApp
+  </button>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  © 2026 Oceanitz — Store Premium
+</footer>
+
+<!-- SCRIPT -->
+<script>
+
+let cart = [];
+
+/* SCROLL */
+function scrollToProducts(){
+
+  document.querySelector(".products").scrollIntoView({
+    behavior:"smooth"
+  });
+
+}
+
+/* VOLTAR */
+function voltar(){
+
+  window.location.href = "versão final2.html";
+
+}
+
+/* CARRINHO */
+function toggleCart(){
+
+  document.getElementById("cartBox").classList.toggle("open");
+
+}
+
+/* ADICIONAR */
+function addToCart(produto){
+
+  cart.push(produto);
+
+  updateCart();
+
+}
+
+/* ATUALIZAR */
+function updateCart(){
+
+  const container = document.getElementById("cart-items");
+
+  const count = document.getElementById("cart-count");
+
+  container.innerHTML = "";
+
+  cart.forEach((item) => {
+
+    container.innerHTML += `
+      <div class="cart-item">
+        ${item} — R$ 5,90
+      </div>
+    `;
+
+  });
+
+  count.innerText = cart.length;
+
+}
+
+/* CHECKOUT */
+function checkout(){
+
+  if(cart.length === 0){
+
+    alert("Seu carrinho está vazio.");
+
+    return;
+
+  }
+
+  let mensagem = "Olá, quero comprar:%0A%0A";
+
+  cart.forEach((item) => {
+
+    mensagem += "• " + item + "%0A";
+
+  });
+
+  mensagem += "%0ATotal de itens: " + cart.length;
+
+  const numero = "5541999999999";
+
+  window.open(
+    `https://wa.me/${numero}?text=${mensagem}`,
+    "_blank"
+  );
+
+}
+
+</script>
+
+</body>
+</html>
